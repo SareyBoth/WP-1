@@ -13,9 +13,9 @@ return [
     |
     */
 
-    'title' => 'AdminLTE 3',
+    'title' => 'HR Management',
     'title_prefix' => '',
-    'title_postfix' => '',
+    'title_postfix' => ' | HR System',
 
     /*
     |--------------------------------------------------------------------------
@@ -311,29 +311,33 @@ return [
         [
             'text' => 'Dashboard',
             'route' => 'dashboard',
-            'icon' => 'fas fa-fw fa-home',
+            'icon' => 'fas fa-fw fa-tachometer-alt',
         ],
+        ['header' => 'MANAGEMENT'],
         [
             'text' => 'Departments',
             'route' => 'departments.index',
             'icon' => 'fas fa-fw fa-building',
+            'active' => ['departments*'],
         ],
-[
-    'text' => 'Employees',
-    'route' => 'employees.index',
-    'icon' => 'fas fa-fw fa-users',
-],
-[
-    'text' => 'Positions',
-    'route' => 'positions.index',
-    'icon' => 'fas fa-fw fa-users',
-],
-['header' => 'ACCOUNT'],
-[
-    'text' => 'Profile',
-    'route' => 'profile.edit',
-    'icon' => 'fas fa-fw fa-user',
-],
+        [
+            'text' => 'Positions',
+            'route' => 'positions.index',
+            'icon' => 'fas fa-fw fa-briefcase',
+            'active' => ['positions*'],
+        ],
+        [
+            'text' => 'Employees',
+            'route' => 'employees.index',
+            'icon' => 'fas fa-fw fa-users',
+            'active' => ['employees*'],
+        ],
+        ['header' => 'ACCOUNT'],
+        [
+            'text' => 'Profile',
+            'route' => 'profile.edit',
+            'icon' => 'fas fa-fw fa-user-cog',
+        ],
     ],
 
     /*

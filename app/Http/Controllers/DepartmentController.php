@@ -48,6 +48,7 @@ class DepartmentController extends Controller
      */
     public function show(Department $department)
     {
+        $department->loadCount(['positions']);
         return view('departments.show', compact('department'));
     }
 

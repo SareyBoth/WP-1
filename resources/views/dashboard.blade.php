@@ -1,53 +1,107 @@
 @extends('adminlte::page')
 
-@section('title', 'Departments')
+@section('title', 'Dashboard')
 
 @section('content_header')
-    <div class="d-flex justify-content-between align-items-center">
-        <h1>Departments</h1>
-        <a href="{{ route('departments.create') }}" class="btn btn-primary">New</a>
-    </div>
+    <h1><i class="fas fa-tachometer-alt mr-2"></i>Dashboard</h1>
 @endsection
 
 @section('content')
-    @if(session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
-    @endif
-    <div class="card">
-        <div class="card-body p-0">
-            <table class="table table-striped mb-0">
-                <thead>
-                <tr>
-                    <th>#</th><th>Name</th><th>Code</th><th>Status</th><th>Created</th><th class="text-right">Actions</th>
-                </tr>
-                </thead>
-                <tbody>
-                @forelse(($departments ?? []) as $dept)
-                    <tr>
-                        <td>{{ $dept->id }}</td>
-                        <td>{{ $dept->name }}</td>
-                        <td>{{ $dept->code }}</td>
-                        <td>{{ ucfirst($dept->status) }}</td>
-                        <td>{{ $dept->created_at->format('Y-m-d') }}</td>
-                        <td class="text-right">
-                            <a class="btn btn-sm btn-info" href="{{ route('departments.show', $dept) }}">View</a>
-                            <a class="btn btn-sm btn-warning" href="{{ route('departments.edit', $dept) }}">Edit</a>
-                            <form action="{{ route('departments.destroy', $dept) }}" method="POST" class="d-inline" onsubmit="return confirm('Delete?')">
-                                @csrf @method('DELETE')
-                                <button class="btn btn-sm btn-danger" type="submit">Delete</button>
-                            </form>
-                        </td>
-                    </tr>
-                @empty
-                    <tr><td colspan="6" class="text-center p-3">No data.</td></tr>
-                @endforelse
-                </tbody>
-            </table>
+    {{-- Stats Row --}}
+    <div class="row">
+        <div class="col-lg-4 col-6">
+            <div class="small-box bg-info">
+                <div class="inner">
+                    <h3>{{ $totalEmployees ?? 0 }}</h3>
+                    <p>Total Employees</p>
+                </div>
+                <div class="icon"><i class="fas fa-users"></i></div>
+                <a href="{{ route('employees.index') }}" class="small-box-footer">
+                    View All <i class="fas fa-arrow-circle-right"></i>
+                </a>
+            </div>
         </div>
-        <div class="card-footer">
-            @if(isset($departments))
-                {{ $departments->links() }}
-            @endif
+
+        <div class="col-lg-4 col-6">
+            <div class="small-box bg-success">
+                <div class="inner">
+                    <h3>{{ $totalDepartments ?? 0 }}</h3>
+                    <p>Departments</p>
+                </div>
+                <div class="icon"><i class="fas fa-building"></i></div>
+                <a href="{{ route('departments.index') }}" class="small-box-footer">
+                    View All <i class="fas fa-arrow-circle-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-6">
+            <div class="small-box bg-warning">
+                <div class="inner">
+                    <h3>{{ $totalPositions ?? 0 }}</h3>
+                    <p>Positions</p>
+                </div>
+                <div class="icon"><i class="fas fa-briefcase"></i></div>
+                <a href="{{ route('positions.index') }}" class="small-box-footer">
+                    View All <i class="fas fa-arrow-circle-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        {{-- Active vs Inactive Employees --}}
+        <div class="col-lg-6">
+            <div class="card card-outline card-info">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-chart-pie mr-2"></i>Employee Status</h3>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-around text-center">
+                        <div>
+                            <h4 class="text-success font-weight-bold">{{ $activeEmployees ?? 0 }}</h4>
+                            <span class="badge badge-success px-3 py-2">Active</span>
+                        </div>
+                        <div>
+                            <h4 class="text-secondary font-weight-bold">{{ $inactiveEmployees ?? 0 }}</h4>
+                            <span class="badge badge-secondary px-3 py-2">Inactive</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- Recent Employees --}}
+        <div class="col-lg-6">
+            <div class="card card-outline card-primary">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-clock mr-2"></i>Recently Added Employees</h3>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-striped table-sm mb-0">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Department</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse(($recentEmployees ?? []) as $emp)
+                                <tr>
+                                    <td>{{ $emp->full_name }}</td>
+                                    <td>{{ $emp->department->name ?? '—' }}</td>
+                                    <td>{{ $emp->created_at->format('M j, Y') }}</td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted p-3">No employees yet.</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     </div>
 @endsection

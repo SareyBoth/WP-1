@@ -13,7 +13,7 @@ class EmployeeController extends Controller
 {
     public function index(Request $request)
     {
-        $employees = Employee::orderBy('created_at', 'desc')->paginate(10);
+        $employees = Employee::with(['department', 'position'])->orderBy('created_at', 'desc')->paginate(10);
 
         return view('employees.index', ['employees' => $employees]);
     }
@@ -61,6 +61,7 @@ class EmployeeController extends Controller
 
     public function show(Employee $employee)
     {
+        $employee->load(['department', 'position']);
         return view('employees.show', compact('employee'));
     }
 
